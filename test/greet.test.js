@@ -45,3 +45,8 @@ test("README 的三人问候示例与实际输出一致", () => {
   const example = `console.log(greet("Ada", "Bob", "Cara")); // ${output}`;
   assert.ok(readme.split(/\r?\n/).includes(example), `README 应包含 ${example}`);
 });
+
+test("变更日志记录 greet 支持多人问候", () => {
+  const changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
+  assert.match(changelog, /^- .*\bgreet\b.*(多人|多个名字)/m);
+});
