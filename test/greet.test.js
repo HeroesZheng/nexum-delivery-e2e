@@ -23,3 +23,17 @@ test("保留重名的问候对象", () => {
 test("无参数调用保留原有结果", () => {
   assert.equal(greet(), "Hello, undefined!");
 });
+
+test("问候六人时保留第六个名字", () => {
+  assert.equal(
+    greet("Ada", "Bob", "Cara", "Dan", "Eve", "Finn"),
+    "Hello, Ada, Bob, Cara, Dan, Eve and Finn!"
+  );
+});
+
+test("问候七人时按顺序列出全部名字", () => {
+  assert.equal(
+    greet("Ada", "Bob", "Cara", "Dan", "Eve", "Finn", "Grace"),
+    "Hello, Ada, Bob, Cara, Dan, Eve, Finn and Grace!"
+  );
+});
