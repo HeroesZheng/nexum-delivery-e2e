@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { greet } from "../src/greet.js";
 
 test("greets by name", () => assert.equal(greet("Ada"), "Hello, Ada!"));
@@ -36,4 +37,11 @@ test("问候七人时按顺序列出全部名字", () => {
     greet("Ada", "Bob", "Cara", "Dan", "Eve", "Finn", "Grace"),
     "Hello, Ada, Bob, Cara, Dan, Eve, Finn and Grace!"
   );
+});
+
+test("README 的三人问候示例与实际输出一致", () => {
+  const readme = readFileSync(new URL("../README.md", import.meta.url), "utf8");
+  const output = greet("Ada", "Bob", "Cara");
+  const example = `console.log(greet("Ada", "Bob", "Cara")); // ${output}`;
+  assert.ok(readme.split(/\r?\n/).includes(example), `README 应包含 ${example}`);
 });
