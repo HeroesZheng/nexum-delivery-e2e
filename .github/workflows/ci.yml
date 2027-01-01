@@ -3,11 +3,14 @@ on:
   push:
     branches: [main]
   pull_request:
-    branches: [main]
 jobs:
   verify:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Verify
-        run: echo "Nexum E2E verify OK for $GITHUB_SHA"
+        with: { fetch-depth: 0 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: npm test
+      - if: github.event_name == 'pull_request'
+        run: node scripts/changelog.mjs ${{ github.base_ref }}
