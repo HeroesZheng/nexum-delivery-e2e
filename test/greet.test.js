@@ -21,8 +21,8 @@ test("保留重名的问候对象", () => {
   assert.equal(greet("Ada", "Bob", "Ada"), "Hello, Ada, Bob and Ada!");
 });
 
-test("无参数调用保留原有结果", () => {
-  assert.equal(greet(), "Hello, undefined!");
+test("未传入名字时返回通用问候语", () => {
+  assert.equal(greet(), "Hello!");
 });
 
 test("问候六人时保留第六个名字", () => {
