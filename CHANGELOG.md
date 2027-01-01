@@ -2,8 +2,6 @@
 
 ## Unreleased
 
-- 修复 `numbered(items)` 只返回前五项的问题，现按原顺序保留全部条目。
-- 新增 `numbered(items)`，将文字数组按顺序排成从 1 开始编号的多行清单。
 - 新增 `farewell` 函数，可生成带名字或不带名字的英文告别语。
 - 修复 `greet()` 在未传入名字时显示 `undefined` 的问题，现在返回 `Hello!`。
 - 新增 `initials(name)`，将姓名转换为大写缩写。
