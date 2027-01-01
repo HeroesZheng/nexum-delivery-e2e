@@ -11,3 +11,20 @@ import { greet } from "./src/greet.js";
 
 console.log(greet("Ada", "Bob", "Cara")); // Hello, Ada, Bob and Cara!
 ```
+
+## 生成编号清单
+
+把字符串数组传给 `numbered(items)`，它会按原顺序从 1 开始编号，返回每项占一行的字符串。
+
+```js
+import { numbered } from "./src/numbered.js";
+
+console.log(numbered(["a", "b"]));
+```
+
+输出如下。
+
+```text
+1. a
+2. b
+```
