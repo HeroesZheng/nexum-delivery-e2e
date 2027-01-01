@@ -11,3 +11,7 @@ test("编号进入两位数时仍按顺序列出每一项", () => {
 test("空数组返回空字符串", () => assert.equal(numbered([]), ""));
 test("重复项按原顺序分别编号", () => assert.equal(numbered(["乙", "甲", "乙"]), "1. 乙\n2. 甲\n3. 乙"));
 test("保留空项和首尾空格", () => assert.equal(numbered(["", " a "]), "1. \n2.  a "));
+test("六项清单完整保留第六项", () => {
+  const items = ["a", "b", "c", "d", "e", "f"];
+  assert.equal(numbered(items), "1. a\n2. b\n3. c\n4. d\n5. e\n6. f");
+});
