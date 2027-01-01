@@ -24,3 +24,10 @@ test("README 的两项编号清单示例与实际输出一致", () => {
   const output = ["```text", numbered(["a", "b"]), "```"].join("\n");
   assert.ok(readme.includes(output), "示例应展示完整的两行编号结果");
 });
+
+test("变更日志在 Unreleased 下记录新增 numbered 编号清单功能", () => {
+  const changelog = readFileSync(new URL("../CHANGELOG.md", import.meta.url), "utf8");
+  const unreleased = changelog.split(/(?=^##[ \t]+)/m).find(section => /^## Unreleased\r?\n/.test(section));
+  assert.ok(unreleased, "变更日志应包含 Unreleased 章节");
+  assert.match(unreleased, /^- 新增 `numbered\(items\)`.*编号/m, "Unreleased 应记录新增 numbered 编号清单功能");
+});
