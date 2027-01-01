@@ -20,7 +20,7 @@ test("交替调用问候语和告别语时各自保留原有格式", () => {
   assert.equal(typeof farewell, "function");
   assert.equal(greet("Ada"), "Hello, Ada!");
   assert.equal(farewell(), "Goodbye!");
-  assert.equal(greet(), "Hello, undefined!");
+  assert.equal(greet(), "Hello!");
   assert.equal(farewell("Ada"), "Goodbye, Ada!");
   assert.equal(greet(undefined), "Hello, undefined!");
   assert.equal(greet(""), "Hello, !");
