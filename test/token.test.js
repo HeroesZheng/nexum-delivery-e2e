@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { randomUUID } from "node:crypto";
+import crypto, { randomUUID } from "node:crypto";
+import { syncBuiltinESMExports } from "node:module";
 import { createTokenValidator, isAllowed } from "../src/auth/token.mjs";
 
 const token = "Test-" + randomUUID();
@@ -30,6 +31,34 @@ test("轮换期间接受长度不同的新旧口令", () => {
   const tokens = ["new", "older"];
   assert.equal(isAllowed("new", tokens), true);
   assert.equal(isAllowed("older", tokens), true);
+});
+
+test("无论命中哪一项或全部未命中，都对每个候选执行一次等长摘要比较", (t) => {
+  // 保留真实比较，向鉴权模块的具名导入同步调用记录器及其恢复操作。
+  const { mock } = t.mock.method(crypto, "timingSafeEqual");
+  t.after(() => {
+    mock.restore();
+    syncBuiltinESMExports();
+  });
+  syncBuiltinESMExports();
+
+  const tokens = ["new", "older", "oldest"];
+  const validate = createTokenValidator(tokens);
+  for (const value of [...tokens, "wrong"]) {
+    for (const check of [validate, (input) => isAllowed(input, tokens)]) {
+      mock.resetCalls();
+      assert.equal(check(value), value !== "wrong");
+      assert.equal(mock.callCount(), tokens.length);
+      for (const { arguments: [actual, expected] } of mock.calls) {
+        assert.equal(actual.byteLength, 32);
+        assert.equal(expected.byteLength, 32);
+      }
+    }
+  }
+
+  mock.resetCalls();
+  assert.equal(isValidToken(token), true);
+  assert.equal(mock.callCount(), 1);
 });
 
 test("拒绝无效请求值和不完全匹配的口令", () => {

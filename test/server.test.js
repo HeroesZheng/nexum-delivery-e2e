@@ -128,6 +128,19 @@ test("只配置新口令后，修改原数组不能让旧口令重新生效", as
   }
 });
 
+test("从原数组移除旧口令只对新建的服务生效", async (t) => {
+  const tokens = ["new", "old"];
+  const original = await startWithTokens(t, tokens, 0);
+  tokens.pop();
+  const replacement = await startWithTokens(t, tokens, 0);
+
+  const old = { headers: { "x-token": "old" } };
+  const current = { headers: { "x-token": "new" } };
+  assert.equal((await fetch(original + "/greet", old)).status, 200);
+  assert.equal((await fetch(replacement + "/greet", old)).status, 403);
+  assert.equal((await fetch(replacement + "/greet", current)).status, 200);
+});
+
 test("单口令仍只允许完全匹配的请求", async (t) => {
   const base = await startWithTokens(t, "one", 0);
   const url = base + "/greet?name=Ada";
