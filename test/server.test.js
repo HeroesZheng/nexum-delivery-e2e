@@ -69,6 +69,14 @@ test("使用第一个解码后的名字，区分空串与未传名字", async (t
   }
 });
 
+test("用错误口令访问 /other 返回 403", async (t) => {
+  const base = await startServer(t, 0);
+  const response = await fetch(base + "/other", {
+    headers: { "x-token": token + "x" },
+  });
+  assert.equal(response.status, 403);
+});
+
 test("先校验口令，再判断路径与方法", async (t) => {
   const base = await startServer(t, 0);
   assert.equal((await fetch(base + "/other")).status, 403);
