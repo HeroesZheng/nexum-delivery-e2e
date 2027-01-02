@@ -16,14 +16,14 @@ class LocalServer extends Server {
 
 /**
  * 创建仅在 127.0.0.1 上提供问候的 HTTP 服务，由调用方启动和关闭。
- * @param {string} token 用于核对 x-token 的非空口令
+ * @param {string | string[]} tokens 用于核对 x-token 的非空口令或口令数组，空数组拒绝所有请求
  * @returns {Server} 尚未监听的本机服务
  * @example
- * const server = createServer(process.env.GREET_TOKEN);
+ * const server = createServer([process.env.GREET_TOKEN, process.env.OLD_GREET_TOKEN]);
  * server.listen(0);
  */
-export function createServer(token) {
-  const isValidToken = createTokenValidator(token);
+export function createServer(tokens) {
+  const isValidToken = createTokenValidator(tokens);
   return new LocalServer((request, response) => {
     if (!isValidToken(request.headers["x-token"])) {
       return response.writeHead(403).end();
